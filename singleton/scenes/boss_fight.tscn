@@ -51,6 +51,5 @@ text = "Back"
 layout_mode = 2
 
 [connection signal="pressed" from="VBoxContainer/Btn_NextPhase" to="." method="_on_btn_next_phase_pressed"]
-[connection signal="pressed" from="VBoxContainer/Btn_ToggleDifficulty" to="." method="_on_btn_set_difficulty_hard_pressed"]
 [connection signal="pressed" from="VBoxContainer/Btn_ToggleDifficulty" to="." method="_on_btn_toogle_difficulty_pressed"]
 [connection signal="pressed" from="VBoxContainer/Btn_BackToMain" to="." method="_on_btn_back_to_main_pressed"]
