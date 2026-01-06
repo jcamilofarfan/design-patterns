@@ -1,0 +1,79 @@
+[gd_scene load_steps=2 format=3 uid="uid://dj7xn26uanhir"]
+
+[ext_resource type="Script" uid="uid://d2oh2gg1eaq56" path="res://singleton/scripts/main.gd" id="1_x60c5"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_x60c5")
+
+[node name="Container" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Btn_AutoloadClick" type="Button" parent="Container"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Autoload Click"
+
+[node name="RootServiceContainer" type="HBoxContainer" parent="Container"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Btn_LoadRootService" type="Button" parent="Container/RootServiceContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Load Singleton Root"
+
+[node name="Btn_SaveRootService" type="Button" parent="Container/RootServiceContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Singleton Root Click"
+
+[node name="BossFightContainer" type="HBoxContainer" parent="Container"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Btn_NextBossPhase" type="Button" parent="Container/BossFightContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Next BossPhase"
+
+[node name="Btn_GoBossFight" type="Button" parent="Container/BossFightContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Go Boss Fight"
+
+[node name="MenuContainer" type="HBoxContainer" parent="Container"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Btn_ShowInfo" type="Button" parent="Container/MenuContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Show Config"
+
+[node name="Btn_ResetInfo" type="Button" parent="Container/MenuContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reset Config
+"
+
+[connection signal="pressed" from="Container/Btn_AutoloadClick" to="." method="_on_btn_autoload_click_pressed"]
+[connection signal="pressed" from="Container/RootServiceContainer/Btn_LoadRootService" to="." method="load_save_service"]
+[connection signal="pressed" from="Container/RootServiceContainer/Btn_SaveRootService" to="." method="_on_btn_save_root_service_pressed"]
+[connection signal="pressed" from="Container/BossFightContainer/Btn_NextBossPhase" to="." method="_on_btn_next_boss_phase_pressed"]
+[connection signal="pressed" from="Container/BossFightContainer/Btn_GoBossFight" to="." method="_on_btn_go_boss_fight_pressed"]
+[connection signal="pressed" from="Container/MenuContainer/Btn_ShowInfo" to="." method="_on_btn_show_current_config"]
+[connection signal="pressed" from="Container/MenuContainer/Btn_ResetInfo" to="." method="_on_btn_reset_config_pressed"]
