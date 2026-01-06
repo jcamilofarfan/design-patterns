@@ -8,8 +8,7 @@ Este repositorio documenta la implementación de 7 patrones de diseño fundament
 
 ### 1. **Singleton - Autoload** 🔒
 Patron que garantiza una única instancia de una clase y proporciona acceso global.
-
-<!-- link a readme interno -->
+Guía detallada: [singleton/README.md](singleton/README.md)
 
 ---
 
